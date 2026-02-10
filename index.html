@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Suba 💚 Ammuu</title>
+
+<style>
+body{
+  margin:0;
+  background:#ffe6f0;
+  font-family:Arial;
+  text-align:center;
+  overflow:hidden;
+}
+
+h1{color:#c2185b;margin-top:15px}
+
+#startBtn{
+  margin-top:120px;
+  padding:15px 30px;
+  font-size:22px;
+  border:none;
+  border-radius:30px;
+  background:#c2185b;
+  color:white;
+  cursor:pointer;
+}
+
+.stage{
+  display:none;
+  justify-content:center;
+  margin-top:70px;
+}
+
+.person{margin:0 30px;position:relative}
+
+.person img{
+  width:160px;
+  height:220px;
+  border-radius:20px;
+  margin-top:60px;
+  position:relative;
+  top:30px;   /* 🔽 image keela pogum */
+}
+
+.bubble{
+  position:absolute;
+  top:-45px;
+  left:50%;
+  transform:translateX(-50%);
+  background:white;
+  padding:10px 15px;
+  border-radius:15px;
+  min-width:220px;
+  color:#880e4f;
+}
+
+.talk{animation:talk .5s infinite alternate}
+@keyframes talk{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+
+/* wishes */
+#wishes{
+  display:none;
+  margin-top:120px;
+  font-size:26px;
+  color:#2e7d32;
+}
+
+/* cake */
+#cakeScreen{display:none;margin-top:40px}
+.cake{width:220px;margin:auto;cursor:pointer}
+.layer{height:50px;border-radius:12px;margin-bottom:6px}
+.layer1{background:#8d6e63}
+.layer2{background:#a1887f}
+.layer3{background:#d7ccc8}
+.icing{height:18px;background:white;border-radius:0 0 12px 12px}
+
+.candle{
+  width:10px;height:35px;background:#2e7d32;
+  margin:auto;border-radius:5px;position:relative;
+}
+.flame{
+  width:14px;height:14px;background:#81c784;
+  border-radius:50%;position:absolute;
+  top:-12px;left:-2px;
+  animation:flicker .6s infinite alternate;
+}
+@keyframes flicker{from{transform:scale(1)}to{transform:scale(1.3)}}
+
+.cut .layer{transform:translateX(50px);opacity:0;transition:1s}
+
+/* video */
+#videoScreen{display:none;margin-top:40px}
+video{width:80%;max-width:600px;border-radius:20px}
+
+/* hearts */
+.heart{
+  position:absolute;
+  font-size:26px;
+  animation:floatUp 3s linear forwards;
+}
+@keyframes floatUp{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(-200px);opacity:0}
+}
+
+/* photo rain */
+.photo{
+  position:absolute;
+  width:80px;
+  border-radius:15px;
+  animation:fall 6s linear forwards;
+}
+@keyframes fall{
+  from{top:-100px;opacity:1}
+  to{top:110vh;opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<h1>💖 For My Ammuu 💖</h1>
+
+<button id="startBtn" onclick="startAll()">Start 💚</button>
+
+<div class="stage" id="stage">
+  <div class="person">
+    <div class="bubble" id="subaTalk"></div>
+    <img src="suba.png" id="subaImg">
+  </div>
+
+  <div class="person">
+    <div class="bubble" id="atmanTalk"></div>
+    <img src="atman.png" id="atmanImg">
+  </div>
+</div>
+
+<div id="wishes"></div>
+
+<audio id="wishVoice" src="voice.mp3"></audio>
+
+<div id="cakeScreen">
+  <div class="cake" id="cake" onclick="cutCake()">
+    <div class="candle"><div class="flame"></div></div>
+    <div class="layer layer3"></div>
+    <div class="icing"></div>
+    <div class="layer layer2"></div>
+    <div class="icing"></div>
+    <div class="layer layer1"></div>
+  </div>
+  <h2 style="color:#2e7d32">Cake cut pannuu Ammuu 🎂💚</h2>
+</div>
+
+<div id="videoScreen">
+  <video id="yesVideo" controls autoplay>
+    <source src="yes.mp4">
+  </video>
+</div>
+
+<script>
+const sb=subaTalk,ab=atmanTalk;
+const si=subaImg,ai=atmanImg;
+
+function typeText(el,img,text,cb){
+  el.innerHTML="";
+  img.classList.add("talk");
+  let i=0;
+  let t=setInterval(()=>{
+    el.innerHTML+=text.charAt(i++);
+    if(i>=text.length){
+      clearInterval(t);
+      img.classList.remove("talk");
+      setTimeout(cb,1200);
+    }
+  },80);
+}
+
+/* long conversation */
+function conversation(){
+  typeText(sb,si,"Ammuu… nee dhooram irundhaalum nee dhaan en world 💚",()=>{
+  typeText(ab,ai,"kummathiiii… distance namma love-a weak panna mudiyadhu 😌",()=>{
+  typeText(sb,si,"Daily un voice illaama day start aagadhu 🥺",()=>{
+  typeText(ab,ai,"Seekiram naan unn kitta vandhuruven ammuuuu 💪",()=>{
+    stage.style.display="none";
+    startWishes();
+  })})})});
+}
+
+/* wishes */
+const wishList=[
+"💚 Happy Valentine’s Day Ammuu 💗","💗 Nee en life-oda best gift 💚",
+"💚 Distance irundhaalum love strong 💗","💗 En future ellam nee dhaan 💚",
+"💚 Ammuu without you naa incomplete 💗","💗 Nee siricha pothum en stress poirum 💚",
+"💚 Forever un kooda dhaan 💗","💗 Un love en strength 💚",
+"💚 Long distance but heart same 💗","💗 En uyir Ammuu 💚",
+"💚 Trust + Love = Us 💗","💗 Every day thinking about you 💚",
+"💚 You are my peace 💗","💗 You are my home 💚",
+"💚 Always yours 💗","💗 Missing you every second 💚",
+"💚 My forever person 💗","💗 Unna vida periya gift illa 💚",
+"💚 Ammuu = Happiness 💗",
+"💚 Distance temporary 💗","💗 Love permanent 💚",
+"💚 My heart beats for you 💗","💗 Nee dhaan en destiny 💚",
+"💚 Life partner loading 💗","💗 Always together 💚",
+"💚 Pink & Green hearts 💗💚","💗 Only you 💚",
+"💚 My Valentine 💗","💗 I love you Ammuu 💚"
+];
+
+function startWishes(){
+  wishes.style.display="block";
+  wishVoice.play();
+
+  let i=0;
+  let w=setInterval(()=>{
+    wishes.innerHTML=wishList[i];
+    hearts();
+    photoRain();
+    i++;
+    if(i>=wishList.length){
+      clearInterval(w);
+      wishVoice.pause();
+      setTimeout(()=>{
+        wishes.style.display="none";
+        cakeScreen.style.display="block";
+      },2000);
+    }
+  },2000);
+}
+
+/* cake */
+function cutCake(){
+  cake.classList.add("cut");
+  setTimeout(()=>{
+    cakeScreen.style.display="none";
+    videoScreen.style.display="block";
+    yesVideo.play();
+  },1500);
+}
+
+/* hearts */
+function hearts(){
+  for(let i=0;i<12;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML=Math.random()>0.5?"💚":"💗";
+    h.style.left=Math.random()*100+"vw";
+    h.style.bottom="0";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),3000);
+  }
+}
+
+/* photo rain */
+const photos=["pic1.png","pic2.png","pic3.png","pic4.png","pic5.png","pic6.png","pic7.png","pic8.png","pic9.png","pic10.png","pic12.png","pic13.png","pic11.png","pic15.png","pic14.png",];
+function photoRain(){
+  let p=document.createElement("img");
+  p.src=photos[Math.floor(Math.random()*photos.length)];
+  p.className="photo";
+  p.style.left=Math.random()*90+"vw";
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),6000);
+}
+
+/* start */
+function startAll(){
+  startBtn.style.display="none";
+  stage.style.display="flex";
+  conversation();
+}
+</script>
+
+</body>
+</html>
